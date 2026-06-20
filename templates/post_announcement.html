@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Announcement</title>
+    <style>
+        /* Centering the form */
+        .announcement-container {
+            width: 40%;
+            margin: 150px auto;  /* Centers the form vertically and horizontally */
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        /* Form Title */
+        .announcement-container h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Form Fields */
+        .announcement-form input,
+        .announcement-form textarea {
+            width: 95%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* Textarea Styling */
+        .announcement-form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        /* Buttons Styling */
+        .announcement-form button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .announcement-form button:hover {
+            background: #0056b3;
+        }
+
+        .history-btn {
+            background: #28a745;
+        }
+
+        .history-btn:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+<body style="background:#120650">
+
+    <div class="announcement-container">
+        <h2>📢 Post an Announcement</h2>
+        <form method="POST" enctype="multipart/form-data" class="announcement-form">
+            <label>Title:</label>
+            <input type="text" name="title" placeholder="Enter title..." required>
+
+            <label>Message:</label>
+            <textarea name="message" placeholder="Write your announcement here..." required></textarea>
+
+            <label>Upload File (optional):</label>
+            <input type="file" name="file">
+
+            <button type="submit">Post Announcement</button>
+            <button type="button" class="history-btn" onclick="history.back()">Back</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Feedback Submissions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            text-align: center;
+            margin: 20px;
+        }
+        
+        marquee {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6600;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            width: 80%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .status {
+            font-weight: bold;
+            color: green;
+        }
+        
+        .no-feedback {
+            font-size: 18px;
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: #218838;
+        }
+        
+    </style>
+
+    <marquee behavior="scroll" direction="left">
+        <h2>📢 Feedback Submission Report 📢</h2>
+    </marquee>
+
+    <div class="container">
+        {% if feedback_data %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Teacher ID</th>
+                        <th>Status</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for feedback in feedback_data %}
+                    <tr>
+                        <td>{{ feedback.id }}</td>
+                        <td>{{ feedback.rollno }}</td>
+                        <td>{{ feedback.name }}</td>
+                        <td>{{ feedback.teacher_id }}</td>
+                        <td class="status">{{ feedback.status }}</td>
+                        <td>{{ feedback.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-feedback">No feedback submissions found.</p>
+        {% endif %}
+
+        <a href="{{ url_for('admin_page') }}" class="btn">⬅ Back to Home</a>
+        
+    </div>
+
+</body>
+</html>

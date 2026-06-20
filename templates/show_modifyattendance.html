@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block body %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modify Attendance</title>
+    <style>
+        /* Dark Theme */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            text-align: center;
+        }
+
+        /* Attendance Table Container */
+        .attendance-container {
+        width: 100%; 
+        max-width: 1200px;
+        min-width: 500px;
+        min-height: 400px;
+        max-height: 90vh; /* Prevents it from overflowing the screen */
+        resize: vertical;  /* ✅ Allows only vertical resizing */
+        overflow: auto; /* ✅ Enables scrolling if needed */
+        margin: 20px auto;
+        background: rgba(30, 41, 59, 0.95);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+       }
+
+/* ✅ Ensure table adjusts when container height changes */
+      .table-wrapper {
+       height: 100%;  /* ✅ Makes the table move with the container */
+       overflow: auto; /* ✅ Enables scrolling inside if needed */
+       }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e293b;
+            color: #f8fafc;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        /* Table Header */
+        thead {
+            position: sticky;
+            top: 0;
+            background: #334155;
+            z-index: 10;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        /* Alternate Row Colors */
+        tbody tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Attendance Status */
+        .present {
+            background-color: rgba(0, 255, 0, 0.2);
+        }
+
+        .absent {
+            background-color: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Toggle Button */
+        .btn-toggle {
+            padding: 6px 12px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-present {
+            background: #38a169;
+            color: white;
+        }
+
+        .btn-absent {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-present:hover, .btn-absent:hover {
+            opacity: 0.8;
+        }
+        .btn-chart {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background: #007bff;
+       color: white;
+       text-decoration: none;
+       border-radius: 6px;
+       transition: 0.3s;
+  }
+    </style>
+</head>
+<body>
+
+    <div class="attendance-container">
+        <h2>📋 Modify Attendance</h2>
+       <!-- 📊 View Attendance Chart Button -->
+        <button onclick="location.href='{{ url_for('attendance_chart') }}'" class="btn-chart">
+    📊 View Attendance Chart
+       </button>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Batch</th>
+                        <th>Date</th>
+                        <th>Attendance</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  {% for record in student_attendance_list %}
+                  <tr style="background-color: {{ 'rgba(56, 161, 105, 0.7)' if record.present == 'y' else 'rgba(229, 62, 62, 0.7)' }};">
+                      <td>{{ record.roll_no }}</td>
+                      <td>{{ record.name }}</td>
+                      <td>{{ record.subject }}</td>
+                      <td>{{ record.batch }}</td>
+                      <td>{{ record.date }}</td>
+                      <td>
+                          <strong style="color: {{ 'limegreen' if record.present == 'y' else 'red' }}">
+                              {{ '✔ Present' if record.present == 'y' else '❌ Absent' }}
+                          </strong>
+                      </td>
+                      <td>
+                    <button class="btn-toggle {{ 'btn-absent' if record.present == 'y' else 'btn-present' }}"
+                       onclick="toggleAttendance({{ record.id or record.roll_no }})">
+                       {{ 'Unmark' if record.present == 'y' else 'Mark' }}
+                    </button>
+
+                    
+                    
+                
+                      </td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+        </table>
+        </div>
+    </div>      
+              <script>
+              function toggleAttendance(rollNo, currentStatus) {
+                  fetch(`/toggle_attendance/${rollNo}`, { method: 'POST' })
+                      .then(response => response.json())
+                      .then(data => {
+                          if (data.status === "success") {
+                              window.location.reload();
+                          } else {
+                              alert("Error: " + data.message);
+                          }
+                      })
+                      .catch(error => console.error("Error:", error));
+              }
+              </script>
+            
+</body>
+</html>
+{% endblock body %}
+

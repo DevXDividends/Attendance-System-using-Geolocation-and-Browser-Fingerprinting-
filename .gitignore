@@ -1,0 +1,54 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+
+venv/
+env/
+.venv/
+
+# Secrets
+
+.env
+keys.py
+
+# Flask
+
+instance/
+flask_session/
+
+# Database
+
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+
+uploads/
+
+# Excel files containing data
+
+student_data.xlsx
+
+# IDE
+
+.vscode/
+.idea/
+
+# OS Files
+
+.DS_Store
+Thumbs.db
+
+# Logs
+
+*.log
+
+keys.py
+__pycache__/
+*.pyc
+.env

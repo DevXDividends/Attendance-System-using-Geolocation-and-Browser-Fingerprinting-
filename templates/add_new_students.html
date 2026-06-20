@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f4f8; padding: 20px; }
+        .header { display: flex; align-items: center; justify-content: center; position: relative; }
+        .back-button { position: absolute; left: 0; padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; }
+        .back-button:hover { background-color: #0056b3; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; background-color: #fff; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .btn-submit { margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-submit:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="#" class="back-button" onclick="history.back()">Back</a> 
+        <h1>Add New Students</h1>
+    </div>
+    <form method="POST" action="/upload_students">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Batch</th>
+                    <th>Phone No</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 71) %}
+                <tr>
+                    <td>{{ i }}</td>
+                    <td><input type="text" name="roll_no[]" placeholder="Roll No"></td>
+                    <td><input type="text" name="name[]" placeholder="Name"></td>
+                    <td><input type="email" name="email[]" placeholder="Email"></td>
+                    <td><input type="text" name="batch[]" placeholder="Batch"></td>
+                    <td><input type="text" name="phoneno[]" placeholder="Phone No"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit" class="btn-submit">Upload Students</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,505 @@
+{% extends 'base.html' %}
+{% block title %}
+Post Attendance
+{% endblock title %}
+{% block body %}
+<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+
+<style>
+  /* Full Page Styling to Match Homepage */
+  body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f8fafc;
+    font-family: 'Geist Mono', monospace;
+  }
+
+  /* Modal Card Styling */
+  .modalcs {
+    width: 90%;
+    max-width: 650px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(186, 248, 70, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(186, 248, 70, 0.3);
+    padding: 20px;
+    margin: 0;
+    position: fixed;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+  .modal fade:hover {
+    transform: translateY(-5px); /* Slightly lift on hover */
+    box-shadow: 0 8px 20px rgba(248, 70, 221, 0.93); /* Enhanced shadow on hover */
+}
+
+  .formcs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .formcs h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #baf846;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #baf846;
+    margin-bottom: 8px;
+  }
+
+  .form-group select,
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(186, 248, 70, 0.3);
+    border-radius: 8px;
+    background: rgba(89, 110, 156, 0.8);
+    color: #f8fafc;
+    font-family: 'Geist Mono', monospace;
+    transition: all 0.3s ease;
+    font-size: 0.875rem; /* Ensure consistent font size */
+  }
+
+  .form-group select:focus,
+  .form-group input:focus {
+    border-color: #baf846;
+    box-shadow: 0 0 10px rgba(186, 248, 70, 0.5);
+    outline: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(to right, #baf846, #86efac);
+    color: #0f172a;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease; 
+    font-size: 0.875rem; /* Ensure consistent font size */
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(186, 248, 70, 0.4);
+  }
+
+  /* Loading Animation */
+  .loading {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 24, 39, 0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .loading.active {
+    display: flex;
+  }
+
+  .spinner {
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    border-top: 6px solid #baf846;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .modalcs {
+      width: 90%;
+      padding: 15px;
+    }
+
+    .formcs h4 {
+      font-size: 1.25rem; /* Smaller font size for smaller screens */
+    }
+
+    .form-group label,
+    .form-group select,
+    .form-group input,
+    .btn-primary {
+      font-size: 0.75rem; /* Smaller font size for smaller screens */
+    }
+  }
+
+  @media (max-width: 480px) {
+    .modalcs {
+      width: 95%;
+      padding: 10px;
+    }
+
+    .formcs h4 {
+      font-size: 1rem; /* Even smaller font size for mobile */
+    }
+
+    .form-group label,
+    .form-group select,
+    .form-group input,
+    .btn-primary {
+      font-size: 0.7rem; /* Even smaller font size for mobile */
+    }
+  }
+  
+  /* Main Container */
+  .container {
+      display: flex;
+      width: 100%; /* Take up full width */
+      flex-grow: 1; /* Allow container to grow and fill available space */
+      margin-top:30px;
+      margin-left:20px;
+  }
+
+  /* Admin Profile */
+  .admin-profile {
+      background-color: #5dd2d9;
+      padding: 20px;
+      border-radius: 20px;
+      width: 400px; /* Adjusted width */
+      height: 600px;
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      flex-shrink: 0; /* Prevent admin profile from shrinking */
+  }
+
+  .admin-profile h2 {
+      margin-bottom: 10px;
+  }
+
+  .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: white;
+      margin: 50px auto 10px auto; /* Increased top margin */
+  }
+
+  .info p {
+      font-size: 18px;
+      margin: 10px 0;
+  }
+
+  .admin-profile:hover {
+      transform: translateY(-5px); /* Slightly lift on hover */
+      box-shadow: 0 8px 20px rgba(248, 70, 221, 0.93); /* Enhanced shadow on hover */
+  }
+
+  .badge {
+      background-color: #ffb347;
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      display: inline-block;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+  }
+
+  h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+      background-color: #1e3a8a;
+      padding: 8px;
+      border-radius: 8px;
+  }
+
+  h3 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+      text-align: center;
+      margin-top: 10px;
+  }
+
+  marquee {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      
+  }
+
+  /* Teacher Info Section Styling */
+  .teacher-info {
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 12px;
+      padding: 30px;
+      flex-grow: 1; /* Allow teacher-info to grow and take up remaining space */
+      margin-left: 30px; /* Add some space between admin-profile and teacher-info */
+      margin-top: 10px;
+      margin-bottom: 50px;
+  }
+
+  .teacher-info:hover {
+      transform: translateY(-5px); /* Slightly lift on hover */
+      box-shadow: 0 8px 20px rgba(248, 70, 221, 0.93); /* Enhanced shadow on hover */
+  }
+
+  .teacher-info h3 {
+      color: #baf846;
+      margin-bottom: 20px;
+      font-size: 1.8rem; /* Larger font size */
+      border-bottom: 2px solid rgba(186, 248, 70, 0.3); /* Added a subtle underline */
+      padding-bottom: 10px;
+  }
+
+  .teacher-info p {
+      color: #f8fafc;
+      line-height: 1.7; /* Increased line height for better readability */
+      font-size: 1rem; /* Slightly larger font size for paragraphs */
+      margin-bottom: 15px; /* Added margin between paragraphs */
+  }
+
+  .info p strong {
+      color: inherit; /* Keeps the labels the same as the default color */
+  }
+
+  .info p {
+      color: black; /* Default text color */
+  }
+
+  .teacher-info p:last-child {
+      margin-bottom: 0; /* Remove bottom margin from the last paragraph */
+  }
+
+  /* Add some subtle animations for interactive elements */
+  .teacher-info a {
+      color: #86efac; /* Lighter green for links */
+      text-decoration: none;
+      transition: color 0.3s ease;
+  }
+</style>
+
+<!-- Loading Overlay -->
+<div class="loading" id="loadingOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{msg}}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<!-- Admin Profile Section -->
+<div class="container">
+  <div class="admin-profile">
+      <h2>
+          <marquee behavior="scroll" direction="left" scrollamount="5">
+              Admin Profile
+          </marquee>
+      </h2>
+      <div class="profile-pic">
+          <img src="{{ profile_pic }}"
+               alt="Admin Profile"
+               style="width: 100px; height: 100px; border-radius: 50%; border: 4px solid #baf846;">
+      </div>
+      <h3>{{ teacher_name }}</h3>
+      <span class="badge">ADMIN</span>
+
+      <div class="info">
+          <p><strong>Username:</strong> {{ u_name }}</p>
+          <p><strong>Email:</strong> {{ email }}</p>
+          <p><strong>Role:</strong> {{ role }}</p>
+          <p><strong>Subjects:</strong> {{ subject }}</p>
+      </div>
+  </div>
+
+  <div class="teacher-info">
+    <h3>About {{ teacher_name }}</h3>
+
+    {% if teacher.teacherName == "askhandagale" %}
+        <p>Mrs. Anjali Shashikant Khandagale is the Head of the Information Technology Department at AISSMS Polytechnic, Pune, with 23 years of teaching experience.</p>
+        <p>She holds an ME in Computer Engineering and has been serving the institute since August 1, 2005.</p>
+        <p>She specializes in teaching Software Engineering, Computer Networks, and Operating Systems.</p>
+        <p>As an HOD, she focuses on curriculum development, student mentorship, and industry-oriented learning.</p>
+        <p>She actively organizes workshops, technical events, and faculty development programs.</p>
+        <p>Her expertise includes software development, networking, and system administration.</p>
+        <p>She has guided numerous students in projects, internships, and career planning.</p>
+        <p>Known for her leadership and dedication, she ensures high-quality education in the IT department.</p>
+        <p>She can be reached at askhandagale@aissmspoly.org.in.</p>
+
+    {% elif teacher.teacherName == "sashete" %}
+        <p>Mrs. Shete Santoshi Amar is a Lecturer in the IT Department at AISSMS Polytechnic, Pune, with 17 years of experience.</p>
+        <p>She holds an ME in Computer Engineering and has been teaching since July 1, 2008.</p>
+        <p>She specializes in C, Data Structures using C, Java, and Advanced Java.</p>
+        <p>She mentors students in technical projects and career development.</p>
+        <p>She actively participates in faculty development programs.</p>
+        <p>Her expertise includes programming and software development.</p>
+        <p>She is dedicated to student success and skill enhancement.</p>
+        <p>She is known for her interactive teaching style.</p>
+        <p>Contact: sashete@aissmspoly.org.in.</p>
+
+    {% elif teacher.teacherName == "vrpalandurkar" %}
+        <p>Mrs. Palandurkar Varsha Rahul is a Lecturer in the IT Department at AISSMS Polytechnic, Pune, with 17 years of teaching experience.</p>
+        <p>She holds an ME in Computer Engineering and joined on July 1, 2008.</p>
+        <p>She teaches C++, JavaScript, VB.NET, and Mobile Application Development.</p>
+        <p>She mentors students in project-based learning and innovation.</p>
+        <p>She actively participates in faculty training and curriculum development.</p>
+        <p>Her expertise lies in modern programming and application development.</p>
+        <p>She is passionate about enhancing student skills.</p>
+        <p>She is known for her practical teaching approach.</p>
+        <p>Contact: vrpalandurkar@aissmspoly.org.in.</p>
+
+    {% elif teacher.teacherName == "sssonawane" %}
+        <p>Shri Sonawane Sunil Sudhakar is a Lecturer in the IT Department at AISSMS Polytechnic, Pune, with 17 years of experience.</p>
+        <p>He holds an ME in Computer Engineering and is pursuing a Ph.D. He has been teaching since July 1, 2008.</p>
+        <p>His expertise includes Data Communication, Software Engineering, Computer Networks, and Wireless & Mobile Networks.</p>
+        <p>He actively participates in research and academic development.</p>
+        <p>He mentors students in networking and software-related projects.</p>
+        <p>He focuses on practical applications of networking concepts.</p>
+        <p>He is committed to student growth and innovation.</p>
+        <p>Contact: sssonawane@aissmspoly.org.in.</p>
+
+    {% elif teacher.teacherName == "vvshetkar" %}
+        <p>Shri Shetkar Vishal Virasang is a Lecturer in the IT Department at AISSMS Polytechnic, Pune, with 16 years of experience.</p>
+        <p>He holds an ME in AI & DS and is pursuing a Ph.D. He joined on July 26, 2010.</p>
+        <p>He specializes in HTML, Entrepreneurship Development, and Emerging Trends in IT.</p>
+        <p>He guides students in web development and business strategies.</p>
+        <p>He actively engages in AI and data science research.</p>
+        <p>He emphasizes modern IT advancements and industry trends.</p>
+        <p>He encourages innovation and practical learning.</p>
+        <p>Contact: vvshetkar@aissmspoly.org.in.</p>
+
+    {% elif teacher.teacherName == "rbgurav" %}
+        <p>Miss Gurav Rohini Balkrishna is a Lecturer in the IT Department at AISSMS Polytechnic, Pune, with 14 years of experience.</p>
+        <p>She holds a BE in Computer Science and Engineering (CSE) and an ME in Information Technology (IT). She has been teaching since July 30, 2010.</p>
+        <p>Her expertise includes Principles of Database, Database Management, and Network & Information Security.</p>
+        <p>She actively engages in database and security research.</p>
+        <p>She mentors students in database design and cybersecurity.</p>
+        <p>She emphasizes practical applications of database systems.</p>
+        <p>She is dedicated to student development and technical advancements.</p>
+        <p>Contact: rbgurav@aissmspoly.org.in.</p>
+
+    {% else %}
+        <p>Information not available.</p>
+    {% endif %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      // Automatically open the datetime picker when the input field is clicked
+      document.getElementById("startTime").addEventListener("focus", function () {
+          this.showPicker();
+      });
+
+      document.getElementById("endTime").addEventListener("focus", function () {
+          this.showPicker();
+      });
+  });
+</script>
+
+<!-- Modal Card -->
+<div class="modal fade" id="attendanceModal" tabindex="-1" role="dialog" aria-labelledby="attendanceModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content modalcs">
+          <div class="modal-body">
+              <form method="POST" action="{{ url_for('post_attendance') }}" class="formcs">
+                  <h4 class="text-xl font-bold mb-4">Post Attendance 📢</h4>
+                  <div class="form-group">
+                      <label for="selectSubject">Select Subject</label>
+                      <select class="custom-select" id="selectSubject" name="subject" required style="height:fit-content">
+                          <option value="">Select Subject</option>
+                          <option value="{{ subject }}">{{ subject }}</option>
+                      </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="startTime">Start Time</label>
+                    <input type="datetime-local" id="startTime" name="start_time" class="w-full" required />
+                  </div>
+              
+                  <div class="form-group">
+                    <label for="endTime">End Time</label>
+                    <input type="datetime-local" id="endTime" name="end_time" class="w-full" required />
+                  </div>
+                  <div class="form-group">
+                      <label for="selectBatch">Select Batch</label>
+                      <select class="custom-select" id="selectBatch" name="batch" required style="height: 120%">
+                          <option value="">Select lecture/batch</option>
+                          <option value="Lecture">Lecture</option>
+                          <option value="1">Batch 1</option>
+                          <option value="2">Batch 2</option>
+                          <option value="3">Batch 3</option>
+                          <option value="4">Batch 4</option>
+                      </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Submit</button>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+    <div id="error-message" style="color: red; display: none;">
+      <p>The selected time slot overlaps with an existing one. Please choose another time slot.</p>
+    </div>
+
+  </form>
+</div>
+<script>
+  // This JavaScript will be used to check if the time slot overlaps before submitting the form
+  document.querySelector("form").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const startTime = document.getElementById('startTime').value;
+    const endTime = document.getElementById('endTime').value;
+    const batch = document.getElementById('selectBatch').value;
+    const subject = document.getElementById('selectSubject').value;
+
+    if (startTime && endTime && batch && subject) {
+        fetch('/check_overlap', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ subject, start_time: startTime, end_time: endTime, batch })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.overlap) {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('error-message').innerText = "⚠️ The selected time slot is already booked. Please choose another time.";
+            } else {
+                document.querySelector("form").submit();
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+});
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.4/xlsx.full.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+{% endblock body %}

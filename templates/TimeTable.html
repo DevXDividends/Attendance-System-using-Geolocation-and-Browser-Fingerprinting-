@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #004080;
+            color: white;
+        }
+        .faculty {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .back-button {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+        h1 {
+            color: red;
+        }
+        .recess {
+            background-color: rgb(225, 225, 108); /* RGB equivalent of lightyellow */
+        }        
+    </style>
+</head>
+<body>
+    <h1>ALL INDIA SHRI SHIVAJI MEMORIAL SOCIETY'S POLYTECHNIC</h1>
+    <h3>Time Table (Academic Year 2024-2025) Even Sem</h3>
+    <p>Semester: Sixth (Third Year) | Course: Information Technology</p>
+    <p>Class Room No: 320 | w.e.f: 01.01.2025</p>
+
+    <table>
+        <tr>
+            <th>Day/Time</th>
+            <th colspan="2">8.10am-9.10am | 9.10am-10.10am</th>
+            <th>10.10am - 10.30am</th>
+            <th>10.30am - 11.30am</th>
+            <th>11.30am - 12.30pm</th>
+            <th>12.30pm - 1.00pm</th>
+            <th>1.00pm - 2.00pm</th>
+            <th>2.00pm - 3.00pm</th>
+            <th>3.00pm - 4.00pm</th>
+        </tr>
+        <tr>
+            <td>Monday</td>
+            <td colspan="2">MAD-IF1 (224)<br>NIS-IF2 (225)<br>WMN-IF3 (304)</td>
+            <td class="recess" >R</td>
+            <td>MAD</td>
+            <td>MGT</td>
+            <td class="recess">R</td>
+            <td>ETI</td>
+            <td colspan="2">
+                WMN-IF (225)<br>
+            </td>        
+        </tr>
+        <tr>
+            <td>Tuesday</td>
+            <td colspan="2">MAD-IF1 (224)</td>
+            <td class="recess">E</td>
+            <td>WMN</td>
+            <td>MGT</td>
+            <td class="recess">E</td>
+            <td>NIS</td>
+            <td>ETI</td>
+            <td>CPE</td>
+        </tr>
+        <tr>
+            <td>Wednesday</td>
+            <td colspan="2">MAD-IF2 (224)</td>
+            <td class="recess">C</td>
+            <td>MGT</td>
+            <td>NIS</td>
+            <td class="recess">C</td>
+            <td>MAD</td>
+            <td>WMN</td>
+            <td>CPE</td>
+        </tr>
+        <tr>
+            <td>Thursday</td>
+            <td colspan="2">MAD-IF3 (224)</td>
+            <td class="recess">E</td>
+            <td>MAD</td>
+            <td>WMN</td>
+            <td class="recess">E</td>
+            <td colspan="2">NIS-IF1 (225)</td>
+            <td>CPE</td>
+        </tr>
+        <tr>
+            <td>Friday</td>
+            <td colspan="2">MAD-IF3 (224)</td>
+            <td class="recess">S</td>
+            <td colspan="2">
+                WMN-IF1 (315)<br>
+                MAD-IF2 (224)<br>
+                NIS-IF3 (225)
+            </td>            
+            <td class="recess">S</td>
+            <td>ETI</td>
+            <td>NIS</td>
+            <td>CPE</td>
+        </tr>
+    </table>
+    
+
+    <div class="faculty">
+        <h3>Faculty Allotment</h3>
+        <p><strong>Mobile Application Development (MAD):</strong> Mrs. V.R. Palandurkar</p>
+        <p><strong>Network and Information Security (NIS):</strong> Ms. R. B. Gurav</p>
+        <p><strong>Management (MGT):</strong> A.B. Dodake</p>
+        <p><strong>Wireless and Mobile Networks (WMN):</strong> Mr. S.S. Sonawane (TH-IF1, IF2), Ms. R.B. Gurav (IF3)</p>
+        <p><strong>Emerging Trends in Computer and Information Technology (ETI):</strong> Mr. V.V. Shetkar</p>
+    </div>
+    <div>
+        <a href="#" class="back-button" onclick="history.back()">Back</a>
+    </div>
+</body>
+</html>

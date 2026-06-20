@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AI Attendance System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1e1e2f;
+            color: #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #29293d;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .container:hover {
+            transform: translateY(-5px); /* Slightly lift on hover */
+            box-shadow: 0 8px 20px rgba(248, 70, 221, 0.93); /* Enhanced shadow on hover */
+        }
+        h1 {
+            color: #ffcc00;
+            font-size: 28px;
+        }
+        .content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+        .team {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .team-member {
+            background: #444;
+            padding: 15px;
+            border-radius: 10px;
+            width: 180px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .team-member:hover {
+            background: #ffcc00;
+            color: #000;
+        }
+        .team-member h3 {
+            margin: 5px 0;
+            font-size: 20px;
+        }
+        .guide {
+            margin-top: 30px;
+            background: #ffcc00;
+            color: #000;
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .guide h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .guide p {
+            margin: 5px 0 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        /* Back Button Styles */
+        .back-button {
+            display: block;
+            width: auto;
+            margin: 30px auto 0; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none; 
+            background: linear-gradient(to right,rgb(9, 241, 194), #f2c94c); /* Colorful gradient */
+        }
+
+        .back-button:hover {
+            background: linear-gradient(to right,rgb(24, 41, 230),rgb(242, 74, 217)); /* Reverse gradient on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>About Us</h1>
+        <div class="content">
+            <p>Welcome to our AI-based Attendance System! Our project is designed to revolutionize attendance tracking with OTP-based authentication and location validation.</p>
+            <p>With a secure and efficient system, we ensure accurate attendance marking while preventing fraudulent check-ins.</p>
+        </div>
+        <div class="guide">
+            <h2>Our Guide</h2>
+            <p>Mrs. A.S Khandagale</p>
+        </div>
+        <h2 style="color: #ffcc00; margin-top: 20px;">Meet Our Team</h2>
+        <div class="team">
+            <div class="team-member">
+                <h3>Ajay Avale</h3>
+                <p>Team Member 1</p>
+                <p>86240204**</p>
+            </div>
+            <div class="team-member">
+                <h3>Aditya Dengale</h3>
+                <p>Team Member 2</p>
+                <p>92843434**</p>
+            </div>
+            <div class="team-member">
+                <h3>Arnav Ghule</h3>
+                <p>Team Member 3</p>
+                <p>95274334**</p>
+            </div>
+            <div class="team-member">
+                <h3>Arnav Godase</h3>
+                <p>Team Member 4</p>
+                <p>93258453**</p>
+            </div>
+        </div>
+        <a href="#" class="back-button" onclick="history.back()">Back</a> 
+    </div>
+</body>
+</html>

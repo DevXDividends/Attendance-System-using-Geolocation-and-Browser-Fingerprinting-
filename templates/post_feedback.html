@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color:rgb(80,80,130);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            text-align: center;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgb(247, 0, 210);
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="datetime-local"] {
+            padding: 8px;
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .teacher-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .teacher-item {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .teacher-item:hover {
+            background: #bbdefb;
+        }
+        .teacher-item input {
+            margin-right: 10px;
+        }
+        .btn {
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .alert {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Post Feedback</h2>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const startTimeInput = document.getElementById("start_time");
+                const endTimeInput = document.getElementById("end_time");
+        
+                // Open calendar when the user clicks the field
+                startTimeInput.addEventListener("click", function () {
+                    this.showPicker();
+                });
+        
+                endTimeInput.addEventListener("click", function () {
+                    this.showPicker();
+                });
+        
+                startTimeInput.addEventListener("change", validateTimeSelection);
+                endTimeInput.addEventListener("change", validateTimeSelection);
+        
+                function validateTimeSelection() {
+                    const startTime = new Date(startTimeInput.value);
+                    const endTime = new Date(endTimeInput.value);
+                    const now = new Date();
+        
+        
+                    if (endTime <= startTime) {
+                        alert("End time must be later than the start time.");
+                        endTimeInput.value = "";
+                        return;
+                    }
+                }
+            });
+        </script>
+        
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('post_feedback') }}">
+            <label for="start_time">Start Time:</label>
+            <input type="datetime-local" id="start_time" name="start_time" required>
+
+            <label for="end_time">End Time:</label>
+            <input type="datetime-local" id="end_time" name="end_time" required>
+
+            <h3>Select Teachers</h3>
+            <div class="teacher-list">
+                {% for teacher in teachers %}
+                    <label class="teacher-item">
+                        <input type="checkbox" name="selected_teachers" value="{{ teacher.sno }}">
+                        {{ teacher.teacherName }}
+                    </label>
+                {% endfor %}
+            </div>            
+            
+            <button type="button" class="btn" onclick="history.back()">Back</button>
+            <button type="submit" class="btn">Post Feedback</button>
+        </form>
+    </div>
+</body>
+</html>

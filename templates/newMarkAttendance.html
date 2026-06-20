@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Attendance Verification{% endblock title %}
+
+{% block body %}
+<style>
+  body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f8fafc;
+    font-family: 'Geist Mono', monospace;
+  }
+
+  .modalcs {
+    width: 90%;
+    max-width: 650px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(186, 248, 70, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(186, 248, 70, 0.3);
+    padding: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    z-index: 10;
+  }
+
+  .formcs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-back {
+    background:rgb(53, 84, 209);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(248, 113, 113, 0.4);
+  }
+
+  #locationMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    color:rgb(10, 21, 226);
+  }
+</style>
+
+<!-- Modal Card -->
+<div class="modalcs">
+  <h4 class="text-xl font-bold text-center text-green-400 mb-4">Verify Attendance</h4>
+  
+  <div class="p-4 bg-gray-800 rounded-lg text-center shadow-md">
+    <p><strong>Date:</strong> {{ formatted_date }}</p>
+    <p><strong>Time:</strong> {{ formatted_time }}</p>
+    <p><strong>Subject:</strong> {{ subject }}</p>
+  </div>
+
+  <div class="formcs">
+    <!-- Location Verification -->
+    <div class="bg-gray-900 p-4 rounded-lg shadow-md">
+      <h4 class="text-lg font-semibold text-green-400 text-center mb-3">Verify Location</h4>
+      <iframe id="locationIframe" 
+        src="/initVerifyLocation" 
+        title="Verify Location" 
+        class="w-full rounded-md shadow-md" 
+        style="height: 250px; border: none;">
+      </iframe>
+    </div>
+
+    <p id="locationMessage" style="display: none;">Location not verified. Please try again.</p>
+
+    <!-- Back to Home button (ALWAYS VISIBLE) -->
+    <button id="backButton" class="btn-back" onclick="goHome()">Back to Home</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    window.addEventListener("message", function(event) {
+        if (event.data === "location_verified") {
+            window.location.href = "/home";  // Redirect to home after successful location verification
+        } else if (event.data === "location_not_verified") {
+            document.getElementById("locationMessage").style.display = "block";
+        }
+    });
+});
+
+function goHome() {
+    window.location.href = "/home";
+}
+</script>
+
+{% endblock body %}

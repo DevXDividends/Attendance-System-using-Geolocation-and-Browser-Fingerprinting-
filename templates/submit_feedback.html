@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Feedback</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(169, 165, 165);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        marquee {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            padding: 10px;
+            background-color: rgb(42, 98, 219);
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(to right, rgb(29, 238, 249), rgba(29, 238, 249));
+            width: 60%;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgb(35, 23, 255);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+            text-align: left;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid #baf846;
+        }
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover; /* Ensures the image is cropped to fit */
+        }
+        
+        .teacher-details {
+            text-align: left;
+        }
+
+        .teacher-details h3 {
+            margin: 5px 0;
+        }
+
+        .question {
+            text-align: left;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .alert {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <marquee behavior="scroll" direction="left">Submit Feedback</marquee>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="teacher-info">
+            <div class="profile-pic">
+                <img src="{{ profile_pic }}" alt="Admin Profile">
+            </div>
+
+            <div class="teacher-details">
+                <h3>{{ teacher.teacherName }}</h3>
+                <p>Subject: <b>{{ teacher.subject }}</b></p>
+            </div>
+        </div>
+
+        <form method="POST" action="/submit_feedback">
+            <input type="hidden" name="teacher_id" value="{{ teacher.sno }}">
+
+            {% set questions = [
+                'Domain Knowledge',
+                'Problem Solving Skills',
+                'Theoretical Knowledge',
+                'Practical Knowledge',
+                'Communication Skills',
+                'Classroom Management',
+                'Student Engagement',
+                'Punctuality & Regularity'
+            ] %}
+
+            {% for question in questions %}
+                <div class="question">{{ loop.index }}. {{ question }}</div>
+                <div class="options">
+                    <label><input type="radio" name="q{{ loop.index }}" value="Satisfied" required> Satisfied</label>
+                    <label><input type="radio" name="q{{ loop.index }}" value="Good"> Good</label>
+                    <label><input type="radio" name="q{{ loop.index }}" value="Very Good"> Very Good</label>
+                    <label><input type="radio" name="q{{ loop.index }}" value="Excellent"> Excellent</label>
+                </div>
+            {% endfor %}
+
+            <button type="button" class="btn" onclick="history.back()">Back</button>
+
+            {% if not already_submitted %}
+                <button type="submit" class="btn">Submit Feedback</button>
+            {% else %}
+                <p class="text-danger">You have already submitted feedback for this teacher.</p>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>
